@@ -146,7 +146,7 @@
       }).join('');
       var attrs = ' data-episode="' + esc(ep.number) + '" data-title="' + esc(ep.title) + '"';
       return '<article class="card episode" id="episode-' + esc(ep.number) + '">' +
-        '<div class="episode__cover"><img src="' + esc(ep.cover) + '" alt="Cover of Episode ' + esc(ep.number) + ', ' + esc(ep.title) + '"></div>' +
+        '<div class="episode__cover" style="background-image:url(\'' + esc(ep.cover) + '\')"><img src="' + esc(ep.cover) + '" alt="Cover of Episode ' + esc(ep.number) + ', ' + esc(ep.title) + '"></div>' +
         '<div class="episode__body">' +
           '<p class="eyebrow">Episode ' + esc(ep.number) + (ep.pages ? ' · ' + esc(ep.pages) + ' pages' : '') + '</p>' +
           '<h3 class="episode__title">' + esc(ep.title) + '</h3>' +

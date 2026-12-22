@@ -49,12 +49,28 @@ window.FOUND_AGAIN_CONFIG = {
         { src: "assets/img/ep2-p14.jpg", thumb: "assets/img/ep2-p14-thumb.jpg", caption: "Page 13 · Sally goes first" },
         { src: "assets/img/ep2-p21.jpg", thumb: "assets/img/ep2-p21-thumb.jpg", caption: "Page 20 · Joseph Smith and Polly" }
       ]
+    },
+    {
+      number: 3,
+      title: "From Rhymney to Zion",
+      subtitle: "Mary Ann Parker · Rhymney, Wales, 1853",
+      pages: 80,
+      file: "pdfs/found-again-ep3.pdf",
+      fileSize: "28 MB",
+      downloadName: "Found Again - Episode 3 - From Rhymney to Zion.pdf",
+      cover: "assets/img/ep3-cover.jpg",
+      blurb: "In 1846, in a Welsh coal town called Rhymney, a young miner named William Parker was the first of the family to say yes. Seven years later, five days before Christmas, his niece Mary Ann was baptized in the winter water. She was twelve. Her father had gone to America, and within a month her grandmother was dead. Two old friends of the family, Rosser and Margaret Jenkins, would not leave her behind.",
+      gallery: [
+        { src: "assets/img/ep3-p14.jpg", thumb: "assets/img/ep3-p14-thumb.jpg", caption: "Page 13 · William Parker says yes, 1846" },
+        { src: "assets/img/ep3-p35.jpg", thumb: "assets/img/ep3-p35-thumb.jpg", caption: "Page 34 · Mary Ann goes down into the winter water" },
+        { src: "assets/img/ep3-p53.jpg", thumb: "assets/img/ep3-p53-thumb.jpg", caption: "Page 52 · The Welsh choir on the plains" },
+        { src: "assets/img/ep3-p56.jpg", thumb: "assets/img/ep3-p56-thumb.jpg", caption: "Page 55 · Mary Ann has come to Zion" }
+      ]
     }
   ],
 
   // 4) Episodes in the works (shown without a download). Delete an entry when its book is published.
   comingNext: [
-    { number: 3, title: "The Girl Who Believed Alone", subtitle: "Mary Ann Parker · Wales, 1853", status: "In production" },
     { number: 5, title: "Converted by a Book", subtitle: "John and Elizabeth Riddle · Kentucky, 1843", status: "In production" }
   ]
 };
