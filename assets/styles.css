@@ -162,6 +162,19 @@ p { margin: 0 0 1em; }
 .form-error, .form-hint { grid-column: 1 / -1; margin: 0; font-size: 0.95rem; }
 .form-error { color: #9b1c1c; }
 .form-hint { color: var(--rust-dark); font-weight: 600; }
+.guestbook .span-2 { grid-column: 1 / -1; }
+.guestbook .optional { font-weight: 400; color: var(--ink-soft); }
+.form-note { margin: -4px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.guestbook [hidden] { display: none !important; }
+.notify { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.guestbook .notify__form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.guestbook .notify__form label { display: block; font-weight: 400; }
+.notify__row { display: flex; gap: 10px; flex-wrap: wrap; }
+.notify__row input { flex: 1 1 220px; }
+.guestbook .notify__row .btn { grid-column: auto; flex: 0 0 auto; }
+.notify__done { margin: 0; color: var(--ink-soft); }
+.coming__notify { margin-top: 22px; text-align: center; }
+.coming__notify a { color: var(--rust-dark); font-weight: 600; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--rust-dark); text-decoration: underline; cursor: pointer; }
 @media (max-width: 520px) {
   .guestbook form { grid-template-columns: 1fr; }

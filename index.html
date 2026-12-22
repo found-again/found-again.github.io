@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-bitterroot.jpg">
-  <link rel="stylesheet" href="assets/styles.css?v=4">
+  <link rel="stylesheet" href="assets/styles.css?v=6">
 </head>
 <body>
 
@@ -45,6 +45,10 @@
             <label>Last name
               <input name="last" type="text" required autocomplete="family-name" autocapitalize="words" maxlength="60">
             </label>
+            <label class="span-2"><span>Email <span class="optional">(optional)</span></span>
+              <input name="email" type="email" autocomplete="email" maxlength="120" placeholder="To hear when a new episode comes out">
+            </label>
+            <p class="form-note span-2">Leave an email and we'll send you a short note each time a new episode is ready. Nothing else, and every note has a one-click unsubscribe.</p>
             <p class="form-hint" id="form-hint" hidden></p>
             <p class="form-error" id="form-error" hidden>Please enter both your first and last name.</p>
             <button type="submit" class="btn btn--primary">Continue</button>
@@ -53,6 +57,17 @@
         <div id="guestbook-welcome" hidden>
           <h2>Welcome, <span id="welcome-name"></span>.</h2>
           <p>The downloads below are open for you. <button type="button" class="linkbtn" id="change-name">Not you? Change the name.</button></p>
+          <div class="notify" id="notify">
+            <form id="notify-form" class="notify__form" novalidate>
+              <label for="notify-email"><strong>Want to know when a new episode is out?</strong> Leave your email and we'll send you a short note.</label>
+              <div class="notify__row">
+                <input id="notify-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+                <button type="submit" class="btn btn--primary">Notify me</button>
+              </div>
+              <p class="form-error" id="notify-error" hidden>That email address doesn't look right. Please check it.</p>
+            </form>
+            <p class="notify__done" id="notify-done" hidden>✓ We'll email <span id="notify-addr"></span> when a new episode comes out. <button type="button" class="linkbtn" id="notify-change">Use a different email.</button></p>
+          </div>
         </div>
       </div>
     </section>
@@ -70,6 +85,7 @@
       <div class="wrap">
         <h2 class="section-title">Coming next</h2>
         <div id="coming-list" class="coming-list"></div>
+        <p class="section-intro coming__notify"><a href="#guestbook" id="coming-notify">Get an email when the next one is out →</a></p>
       </div>
     </section>
 
@@ -98,6 +114,6 @@
   </dialog>
 
   <script src="assets/config.js?v=3"></script>
-  <script src="assets/app.js?v=4"></script>
+  <script src="assets/app.js?v=5"></script>
 </body>
 </html>

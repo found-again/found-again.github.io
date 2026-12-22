@@ -3,6 +3,8 @@
    - Episodes: built from assets/config.js.
    - Logging: every sign-in, visit, download and "read in browser" is sent to the
      Google Sheet through the Apps Script web app named in config.js.
+   - Email sign-up: an optional email, sent as a "subscribe" record; the Apps Script
+     keeps it on the Subscribers tab and emails a note when a new episode is out.
    - Lightbox: shows pages from the books. */
 (function () {
   'use strict';
@@ -34,7 +36,7 @@
     return os + ' · ' + browser;
   }
 
-  function log(action, episode) {
+  function log(action, episode, extra) {
     if (!visitor) return;
     var payload = {
       key: CFG.siteKey || '',
@@ -45,6 +47,7 @@
       visitorId: visitor.id || '',
       device: deviceLabel()
     };
+    if (extra) for (var k in extra) payload[k] = extra[k];
     if (!CFG.logUrl) {
       if (window.console) console.info('[Found Again] logUrl is empty, so this was not sent:', payload);
       return;
@@ -72,6 +75,13 @@
     });
   }
   function tidy(s) { return (s || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  function cleanEmail(s) { return (s || '').replace(/\s+/g, '').toLowerCase().slice(0, 120); }
+  function validEmail(s) { return /^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(s) && !/\.\./.test(s); }
+  function subscribe(email) {
+    visitor.email = email;
+    saveVisitor(visitor);
+    log('subscribe', '', { email: email });
+  }
   function makeId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
 
   /* ---------- guestbook ---------- */
@@ -88,15 +98,56 @@
     welcomeWrap.hidden = !signedIn;
     document.body.classList.toggle('is-signed-in', signedIn);
     if (signedIn) $('#welcome-name').textContent = visitor.first;
+    renderNotify();
   }
+
+  /* ---------- "tell me when a new episode is out" ---------- */
+  var notifyForm = $('#notify-form');
+  function renderNotify() {
+    var has = !!(visitor && visitor.email);
+    notifyForm.hidden = has;
+    $('#notify-done').hidden = !has;
+    if (has) $('#notify-addr').textContent = visitor.email;
+  }
+  notifyForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = cleanEmail(notifyForm.elements.email.value);
+    if (!validEmail(email)) { $('#notify-error').hidden = false; notifyForm.elements.email.focus(); return; }
+    $('#notify-error').hidden = true;
+    subscribe(email);
+    renderNotify();
+  });
+  $('#notify-change').addEventListener('click', function () {
+    notifyForm.elements.email.value = visitor.email || '';
+    notifyForm.hidden = false;
+    $('#notify-done').hidden = true;
+    notifyForm.elements.email.focus();
+  });
+  $('#coming-notify').addEventListener('click', function (e) {
+    e.preventDefault();
+    var gb = $('#guestbook');
+    gb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var field = visitor ? (visitor.email ? null : notifyForm.elements.email) : form.elements.email;
+    if (field) setTimeout(function () {
+      try { field.focus({ preventScroll: true }); } catch (err) { field.focus(); }
+    }, 450);
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var first = tidy(form.elements.first.value);
     var last = tidy(form.elements.last.value);
+    var email = cleanEmail(form.elements.email.value);
     if (!first || !last) {
+      formError.textContent = 'Please enter both your first and last name.';
       formError.hidden = false;
       (first ? form.elements.last : form.elements.first).focus();
+      return;
+    }
+    if (email && !validEmail(email)) {
+      formError.textContent = "That email address doesn't look right. Please check it, or leave it blank.";
+      formError.hidden = false;
+      form.elements.email.focus();
       return;
     }
     formError.hidden = true;
@@ -105,6 +156,7 @@
     saveVisitor(visitor);
     try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (err) {}
     log('sign-in');
+    if (email) subscribe(email);
     renderGuestbook();
     $('#guestbook').classList.remove('guestbook--nudge');
     if (pendingLink) {              // they clicked a download first; start it now
